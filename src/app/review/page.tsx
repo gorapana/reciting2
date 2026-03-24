@@ -17,8 +17,6 @@ export default function ReviewPage() {
   const [text, setText] = useState('');
   const [summary, setSummary] = useState('');
   const [keyPoints, setKeyPoints] = useState<KeyPoint[]>([]);
-  const [language, setLanguage] = useState<'ko' | 'en'>('ko');
-
   // Settings
   const [mode, setMode] = useState<'preview' | 'review'>('preview');
   const [convLanguage, setConvLanguage] = useState<'ko' | 'en'>('ko');
@@ -42,7 +40,6 @@ export default function ReviewPage() {
       covered: false,
     })));
     if (data.language === 'en') {
-      setLanguage('en');
       setConvLanguage('en');
     }
   }, [router]);
