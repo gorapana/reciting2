@@ -9,6 +9,8 @@ import { AudioSession } from '@/types/audio-session';
 import { SubtitleDisplay } from '@/components/player/SubtitleDisplay';
 import { PlaybackControls } from '@/components/player/PlaybackControls';
 import { ScriptView } from '@/components/player/ScriptView';
+import { GeneratingOverlay } from '@/components/player/GeneratingOverlay';
+import { useAudioGeneration } from '@/hooks/useAudioGeneration';
 import Header from '@/components/layout/Header';
 
 function PlayerContent() {
@@ -20,6 +22,7 @@ function PlayerContent() {
   const [audioBlobs, setAudioBlobs] = useState<Blob[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const { isGenerating, step, audioProgress, generate } = useAudioGeneration();
 
   useEffect(() => {
     if (!sessionId) {
@@ -48,11 +51,32 @@ function PlayerContent() {
       });
   }, [sessionId, router]);
 
+  const handleSwitchLanguage = async () => {
+    if (!session) return;
+    const otherLang = session.language === 'ko' ? 'en' : 'ko';
+    player.pause();
+    const newSessionId = await generate({
+      text: session.sourceText,
+      keyPoints: session.keyPoints,
+      mode: session.mode,
+      language: otherLang,
+      length: session.length,
+      sourceText: session.sourceText,
+    });
+    if (newSessionId) {
+      router.push(`/player?id=${newSessionId}`);
+    }
+  };
+
   const player = useAudioPlayer({
     script: session?.script ?? [],
     audioBlobs,
     onComplete: () => {},
   });
+
+  if (isGenerating) {
+    return <GeneratingOverlay step={step === 'script' ? 'script' : 'audio'} audioProgress={audioProgress} />;
+  }
 
   if (loading) {
     return (
@@ -80,8 +104,8 @@ function PlayerContent() {
         showBack
       />
 
-      {/* Mode badge */}
-      <div className="px-4 pb-2">
+      {/* Mode + Language badges + Switch language button */}
+      <div className="px-4 pb-2 flex items-center gap-2">
         <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
           session.mode === 'preview'
             ? 'bg-green-100 text-green-700'
@@ -89,6 +113,16 @@ function PlayerContent() {
         }`}>
           {session.mode === 'preview' ? '예습' : '복습'}
         </span>
+        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">
+          {session.language === 'ko' ? '한국어' : 'English'}
+        </span>
+        <button
+          onClick={handleSwitchLanguage}
+          disabled={isGenerating}
+          className="ml-auto text-xs font-medium px-3 py-1 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors disabled:opacity-50"
+        >
+          {session.language === 'ko' ? '🇺🇸 English로 듣기' : '🇰🇷 한국어로 듣기'}
+        </button>
       </div>
 
       {/* Subtitle area */}

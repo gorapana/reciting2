@@ -4,12 +4,12 @@ import { ConversationTurn, AudioSegmentMeta } from '@/types/audio-session';
 // Voice IDs — placeholders, replace with actual Korean/English voice pairs from ElevenLabs library
 const VOICE_MAP = {
   ko: {
-    host1: 'XB0fDUnXU5powFXDhCwa',  // Charlotte
-    host2: 'pqHfZKP75CvOlQylNhV4',  // Bill
+    host1: 'ksaI0TCD9BstzEzlxj4q',  // Seulki
+    host2: '4JJwo477JUAx3HV0T7n7',  // Korean host2
   },
   en: {
-    host1: 'EXAVITQu4vr4xnSDxMaL',  // Bella
-    host2: '29vD33N1CtxCmqQRPOHJ',  // Drew
+    host1: '8iDUAV5slUpRv30f3cyz',  // English host1
+    host2: 'Hh0rE70WfnSFN80K8uJC',  // English host2
   },
 };
 
