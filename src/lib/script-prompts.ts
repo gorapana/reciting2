@@ -35,10 +35,10 @@ You MUST use these 5 techniques to highlight important content:
    - "${language === 'ko' ? '시험에 나올 만한 부분인데' : 'This is the kind of thing that shows up on tests'}"
 
 3. **CONTRAST/MISCONCEPTIONS**: Correct common mistakes:
-   - "${language === 'ko' ? '많은 사람들이 X라고 착각하는데, 실제로는 Y야' : "A lot of people think X, but actually it's Y"}"
+   - "${language === 'ko' ? '많은 사람들이 X라고 착각하는데, 실제로는 Y야' : 'A lot of people think X, but actually it is Y'}"
 
 4. **MEMORY TRICKS**: Create mnemonics or associations for must-memorize content:
-   - "${language === 'ko' ? '이거 외우는 방법이 있는데...' : "Here's a trick to remember this..."}"
+   - "${language === 'ko' ? '이거 외우는 방법이 있는데...' : 'Here is a trick to remember this...'}"
 
 5. **CLOSING SUMMARY**: End with "The 3 key things to remember are..."
 
