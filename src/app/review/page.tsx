@@ -9,7 +9,7 @@ import { SessionSettings } from '@/components/review/SessionSettings';
 import { GeneratingOverlay } from '@/components/player/GeneratingOverlay';
 import { useAudioGeneration } from '@/hooks/useAudioGeneration';
 import { getActiveSessionData, clearActiveSessionData } from '@/lib/storage';
-import { KeyPoint } from '@/types/session';
+import { KeyPoint } from '@/types/content';
 import { generateId } from '@/lib/utils';
 
 export default function ReviewPage() {
