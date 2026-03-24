@@ -3,6 +3,8 @@ import openrouter from '@/lib/anthropic';
 import { buildScriptPrompt } from '@/lib/script-prompts';
 import { GenerateScriptRequest, GenerateScriptResponse } from '@/types/audio-session';
 
+export const dynamic = 'force-dynamic';
+
 export async function POST(request: NextRequest) {
   try {
     const body: GenerateScriptRequest = await request.json();

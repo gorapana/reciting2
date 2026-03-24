@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import openrouter, { MODEL } from "@/lib/anthropic";
 
+export const dynamic = "force-dynamic";
+
 const COMBINED_PROMPT = `You are a study content analyzer. Do two tasks in one response:
 
 1. EXTRACT: Read the main body text from the provided image(s). Preserve the original language. REMOVE any text inside parentheses () or square brackets [] that are stage directions, annotations, or notes — not part of the main content.
